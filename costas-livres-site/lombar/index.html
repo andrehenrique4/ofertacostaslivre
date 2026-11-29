@@ -118,7 +118,7 @@ border-top:13px solid transparent;border-bottom:13px solid transparent;margin-le
 .play i{animation:pulsa 2.2s ease-in-out infinite}
 .clique{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;
 background:rgba(11,18,32,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
-.facade iframe{width:100%;height:100%;border:0;display:block}
+.facade iframe{position:absolute;top:0;left:0;width:166.67%;height:166.67%;transform:scale(.6);transform-origin:top left;border:0}
 .conf{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--sec);margin-top:12px}
 .conf span{display:inline-flex;align-items:center;gap:5px}
 
@@ -563,9 +563,10 @@ section:not(#hero){content-visibility:auto;contain-intrinsic-size:auto 800px}
 
   // 1 · fachada da VSL
   var vsl = document.getElementById("vsl");
-  if (vsl) vsl.addEventListener("click", function(){
+  if (vsl) ["pointerenter","touchstart"].forEach(function(ev){ vsl.addEventListener(ev,function(){ ["https://www.youtube-nocookie.com","https://i.ytimg.com","https://www.google.com","https://googleads.g.doubleclick.net","https://static.doubleclick.net"].forEach(function(h){ var l=document.createElement("link"); l.rel="preconnect"; l.href=h; l.crossOrigin=""; document.head.appendChild(l); }); },{once:true,passive:true}); });
+  if (vsl) vsl.addEventListener("pointerdown", function(){
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + YT_ID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+        f.src = "https://www.youtube-nocookie.com/embed/" + YT_ID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&color=white";
     f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
     f.allowFullscreen = true;
     f.title = "Vídeo de apresentação do Método Costas Livres 7-7-7";
