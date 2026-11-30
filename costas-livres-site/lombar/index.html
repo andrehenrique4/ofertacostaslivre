@@ -117,7 +117,7 @@ border-top:13px solid transparent;border-bottom:13px solid transparent;margin-le
 @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .play i{animation:pulsa 2.2s ease-in-out infinite}
 .clique{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;
-background:rgba(11,18,32,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+background:var(--indigo);color:#fff;font-size:14px;font-weight:800;padding:8px 16px;border-radius:999px;white-space:nowrap;pointer-events:none}
 .facade iframe{position:absolute;top:0;left:0;width:166.67%;height:166.67%;transform:scale(.6);transform-origin:top left;border:0}
 .conf{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--sec);margin-top:12px}
 .conf span{display:inline-flex;align-items:center;gap:5px}
@@ -268,7 +268,7 @@ section:not(#hero){content-visibility:auto;contain-intrinsic-size:auto 800px}
   <div class="facade" id="vsl">
     <img src="assets/vsl-capa.webp" width="800" height="450" alt="Capa do vídeo de apresentação do Método Costas Livres 7-7-7" loading="eager" fetchpriority="high" decoding="async">
     <button class="play" type="button" aria-label="Ver o vídeo de apresentação"><i></i></button>
-    <span class="clique">▶ Clique para assistir</span>
+    <span class="clique">Clique e melhore as suas costas</span>
     <span class="dur">2:20</span>
   </div>
 
@@ -570,7 +570,7 @@ section:not(#hero){content-visibility:auto;contain-intrinsic-size:auto 800px}
     f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
     f.allowFullscreen = true;
     f.title = "Vídeo de apresentação do Método Costas Livres 7-7-7";
-    vsl.innerHTML = "";
+    vsl.querySelector(".clique").textContent = "A carregar…"; f.style.cssText = "opacity:0;transition:opacity .35s"; f.onload = function(){ setTimeout(function(){ f.style.opacity = "1"; }, 600); };
     vsl.appendChild(f);
     vsl.style.cursor = "default";
   }, {once:true});
