@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 1) Meta Pixel: primeiro script da página, para o PageView sair o mais cedo possível (connect rate) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1078323718437360');
+fbq('track','PageView');
+</script>
+<!-- 2) Utmify UTMs: guarda as UTMs da visita e passa-as para o link do checkout (assíncrono, não bloqueia) -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids async defer></script>
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<link rel="preconnect" href="https://cdn.utmify.com.br" crossorigin>
+<link rel="dns-prefetch" href="https://pay.hotmart.com">
+<!-- 3) Recursos do herói: fontes e a primeira carta (o LCP) -->
+<link rel="preload" href="/vs/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vs/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vs/img/cama-frente.webp" as="image" type="image/webp" fetchpriority="high">
+<title>Baralho Vira-Sílaba | Lê, vira as sílabas e descobre uma nova palavra</title>
+<meta name="description" content="Baralho Vira-Sílaba: 40 cartas Vira-Sílaba + 40 cartas Resposta + manual com 5 formas de jogar. PDF pronto a imprimir para aprender a ler a brincar. 14,90 €.">
+<link rel="canonical" href="https://www.moviliz.com/">
+<meta name="theme-color" content="#250048">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f01973'/%3E%3Cpath d='M20 26a13 13 0 0 1 22-6l3 3M45 16v7h-7M44 38a13 13 0 0 1-22 6l-3-3M19 48v-7h7' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://www.moviliz.com/">
+<meta property="og:title" content="Baralho Vira-Sílaba">
+<meta property="og:description" content="Lê, vira as sílabas e descobre uma nova palavra! 80 cartas prontas a imprimir + manual de instruções.">
+<meta property="og:image" content="https://www.moviliz.com/vs/img/og.jpg">
+<style>
+@font-face{font-family:Fredoka;src:url(/vs/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Nunito;src:url(/vs/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Fredoka Fallback";src:local("Arial");size-adjust:101%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Nunito Fallback";src:local("Arial");size-adjust:101%;ascent-override:100%;descent-override:35%;line-gap-override:0%}
+:root{
+  --bg:#fdfaf1; --fg:#2c1d43; --muted:#665e77; --border:#e3dfed;
+  --orange:#f8682f; --pink:#f01973; --purple:#8f43d1; --green:#2fa866; --yellow:#f7b928;
+  --grad:linear-gradient(100deg,#f8682f,#f01973,#8f43d1);
+  --hero:linear-gradient(160deg,#350d5d 0%,#250048 55%,#4a0358 100%);
+  --tint:rgba(245,232,255,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,"Nunito Fallback",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+h1,h2,h3,.fredoka{font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif}
+[data-price]{white-space:nowrap}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* barra superior */
+.topbar{background:linear-gradient(100deg,#f8682f,#f01973,#8f43d1);color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center}
+
+/* secções */
+section{padding:64px 16px}
+.wrap{max-width:1024px;margin:0 auto}
+.narrow{max-width:768px;margin:0 auto}
+.tint{background:var(--tint)}
+.head{text-align:center;margin-bottom:40px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:#ffe7dc;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.chip.green{background:#dff5e8;color:#23894f}
+.chip.purple{background:#f1e3fb;color:var(--purple)}
+.chip.dark{background:rgba(255,255,255,.1);color:#fefcf4;border:1px solid rgba(255,255,255,.15)}
+h2{font-size:36px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
+.sub{color:var(--muted);margin-top:12px;font-size:16px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 40px;border-radius:999px;background:linear-gradient(100deg,#f8682f,#f01973,#8f43d1);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 12px 30px rgba(240,25,115,.35);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,25,115,.45)}
+.btn.block{display:flex;width:100%;text-transform:uppercase;letter-spacing:.04em;font-size:16px}
+.trust{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:700;opacity:.8;margin-top:18px}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fefcf4;text-align:center;padding:64px 16px 80px}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px);background-size:24px 24px;pointer-events:none}
+.hero:after{content:"";position:absolute;right:-140px;bottom:-140px;width:460px;height:460px;background:radial-gradient(circle,rgba(240,25,115,.28),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;max-width:820px}
+.hero h1{font-size:60px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:8px 0 24px}
+.hero p.lead{font-size:18px;color:rgba(254,252,244,.82);max-width:680px;margin:0 auto}
+.hero p.lead strong{color:#fff}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 40px;max-width:720px}
+.tags span{font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(245,245,235,.1);color:rgba(254,251,244,.85)}
+
+/* carrossel */
+.carousel{position:relative;max-width:440px;margin:0 auto 40px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:28px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;padding:0 4px}
+.slide img{width:100%;max-width:340px;margin:0 auto;border-radius:9% / 6.5%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.slide .tag{position:absolute;top:14px;left:50%;transform:translateX(-50%) translateX(-130px);background:#fff;color:var(--fg);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.arrow.prev{left:-8px}.arrow.next{right:-8px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0}
+.dots button.on{background:#fff;width:22px;border-radius:99px}
+
+/* cartões */
+.card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(80,55,119,.08)}
+.big{background:#fff;border:2px solid #fbd9dc;border-radius:32px;padding:40px;box-shadow:0 24px 60px rgba(240,25,115,.12)}
+.big h3{font-size:24px;font-weight:700;margin:8px 0 10px}
+.big p.d{color:var(--muted);font-size:16px}
+.big p.d strong{color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 22px}
+.stat{background:#fefcf3;border:1px solid var(--border);border-radius:24px;padding:20px 16px;text-align:center}
+.stat .n{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-weight:700;font-size:20px}
+.stat h4{font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-size:15px;font-weight:600}
+.stat p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#f1e3fb;color:#6b2fa8}
+
+/* passos */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.step{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:24px;background:#fff;border:1px solid var(--border);box-shadow:0 10px 30px rgba(80,55,119,.08)}
+.step .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.step h3{font-size:18px;font-weight:600}
+.step p{font-size:14px;color:var(--muted);line-height:1.62}
+.step .ex{font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-size:18px;font-weight:600;color:var(--fg);background:#fefcf3;border:1px dashed #e8c9d8;border-radius:14px;padding:12px 14px;text-align:center}
+.c-or{background:#ffe7dc;color:var(--orange)}.c-gr{background:#dff5e8;color:#23894f}.c-pu{background:#f1e3fb;color:var(--purple)}.c-pk{background:#ffe0ee;color:var(--pink)}.c-ye{background:#fff0c9;color:#b57a00}
+
+/* porque funciona */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.why div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:18px 20px;box-shadow:0 8px 22px rgba(80,55,119,.07);font-weight:600}
+.why b{flex:none;width:28px;height:28px;border-radius:50%;background:#dff5e8;color:#23894f;font-size:13px;display:grid;place-items:center}
+.note{background:#fff;border:1px solid var(--border);border-radius:24px;padding:22px 26px;margin-top:20px;color:var(--muted);box-shadow:0 8px 22px rgba(80,55,119,.07)}
+
+/* prévia */
+.pairs{display:grid;gap:36px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:760px;margin:0 auto;width:100%}
+.pair figure{text-align:center}
+.pair img{width:100%;max-width:300px;margin:0 auto;border-radius:9% / 6.5%;box-shadow:0 18px 44px rgba(44,29,67,.22)}
+.pair figcaption{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pair .arrow-mid{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(240,25,115,.3)}
+.seeall{text-align:center;color:var(--muted);margin-top:36px;font-weight:600}
+
+/* competências */
+.skills{display:grid;gap:14px}
+.skill{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px 22px;box-shadow:0 8px 22px rgba(80,55,119,.07)}
+.skill .ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.skill h3{font-size:17px;font-weight:600}
+.skill p{font-size:14px;color:var(--muted);margin-top:2px}
+
+/* bónus (escuro) */
+.dark{position:relative;overflow:hidden;background:var(--hero);color:#fefcf4}
+.dark:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.6px);background-size:24px 24px;pointer-events:none}
+.dark .wrap{position:relative;z-index:1}
+.dark h2{color:#fff}
+.dark .sub{color:rgba(254,252,244,.75)}
+.bonus{background:#fff;color:var(--fg);border-radius:28px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px}
+.bonus .top{display:flex;align-items:center;gap:12px}
+.bonus .gift{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#f8682f,#f01973 60%,#8f43d1);color:#fff;display:grid;place-items:center;font-size:22px}
+.bonus .tagb{font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:#fff0c9;color:#9b6a00}
+.bonus h3{font-size:19px;font-weight:700}
+.bonus p{font-size:14px;color:var(--muted)}
+.bonus ul{list-style:none;display:grid;gap:7px;font-size:14px;font-weight:600;margin-top:2px}
+.bonus li{display:flex;gap:8px;align-items:center}
+.bonus li .i{color:var(--green);font-size:16px}
+
+/* para quem é */
+.forwho{max-width:760px;margin:0 auto;text-align:center}
+.forwho p{color:var(--muted);margin-top:14px}
+
+/* oferta */
+.offer-sec{background:linear-gradient(180deg,#fdeef0,#fdf1ec 60%,#fdfaf1);padding:64px 16px}
+.offer{max-width:460px;margin:0 auto;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 30px 80px rgba(240,25,115,.25)}
+.timer{background:var(--hero);color:#fff;text-align:center;padding:26px 20px;position:relative}
+.timer .l{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.timer .t{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0 10px}
+.timer .u{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 14px;min-width:70px}
+.timer .u b{display:block;font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-size:34px;line-height:1.1}
+.timer .u small{font-size:10px;letter-spacing:.1em;opacity:.7}
+.timer .sep{color:var(--orange);font-weight:800;font-size:26px}
+.timer p{font-size:13px;opacity:.75}
+.offer .body{padding:28px 30px 30px}
+.offer .ol{color:var(--orange);font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;font-size:16px;margin-bottom:16px}
+.offer ul{list-style:none;display:grid;gap:10px;font-size:14.5px;margin-bottom:20px}
+.offer li{display:flex;gap:10px;align-items:flex-start}
+.offer li .i{color:var(--green);margin-top:3px;font-size:16px}
+.price{text-align:center;margin:6px 0 4px}
+.price small.t{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+.price .v{display:inline-flex;align-items:flex-start;justify-content:center;font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-weight:700;line-height:1}
+.price .v .big-n{font-size:92px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.price .v .dec{font-size:26px;margin-top:10px;color:var(--pink)}
+.price p{font-size:13px;color:var(--muted);margin:8px 0 20px}
+.safe{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:16px;font-weight:600}
+.safe span{display:inline-flex;gap:5px;align-items:center}
+.safe .i{color:var(--green)}
+
+/* autora */
+.author{display:grid;grid-template-columns:5fr 7fr;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 24px 60px rgba(80,55,119,.15);border:1px solid var(--border);max-width:900px;margin:0 auto}
+.author .ph{position:relative;min-height:420px;background:#e9e3ef}
+.author .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.author .tx{padding:36px}
+.author .role{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.author h2{font-size:30px;margin:6px 0 20px}
+.author ul{list-style:none;display:grid;gap:10px}
+.author li{display:flex;gap:12px;align-items:center;background:#fefcf3;border:1px solid var(--border);border-radius:20px;padding:12px 16px;font-size:14px;font-weight:600}
+.author li .ic{flex:none;width:34px;height:34px;border-radius:50%;background:#ffe7dc;color:var(--orange);display:grid;place-items:center;font-size:16px}
+
+/* garantia */
+.guar{max-width:900px;margin:28px auto 0;display:flex;gap:22px;align-items:center;background:#f3f6e4;border:1px solid #dfe6bd;border-radius:28px;padding:26px 30px}
+.guar .sh{flex:none;width:68px;height:68px;border-radius:50%;background:#cfe8c7;color:#2a8a4f;display:grid;place-items:center;font-size:32px}
+.guar h3{font-size:22px;font-weight:700}
+.guar p{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 6px 18px rgba(80,55,119,.06)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .i{transition:transform .2s;color:var(--muted)}
+.faq details[open] summary .i{transform:rotate(180deg)}
+.faq details p{padding:0 22px 20px;color:var(--muted);font-size:14.5px}
+
+/* cta final */
+.final{text-align:center;padding:84px 16px}
+.final p.q{font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1.25;max-width:720px;margin:0 auto 14px;color:#fff}
+.final p.s{color:rgba(254,252,244,.75);margin-bottom:30px}
+footer{background:#fff;border-top:1px solid var(--border);text-align:center;padding:36px 16px;color:var(--muted);font-size:14px}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+footer a{color:var(--muted);text-decoration:underline}
+
+@media(max-width:767px){
+  section{padding:48px 16px}
+  h2{font-size:28px}
+  .hero{padding:48px 16px 64px}.hero h1{font-size:40px}.hero p.lead{font-size:16px}
+  .grid2,.why{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .big{padding:26px 20px;border-radius:28px}
+  .pair{grid-template-columns:1fr 1fr;gap:12px}
+  .pair .arrow-mid{display:none}
+  .author{grid-template-columns:1fr}.author .ph{min-height:380px}.author .tx{padding:26px 22px}
+  .guar{flex-direction:column;text-align:center;padding:24px}
+  .final p.q{font-size:26px}
+  .price .v .big-n{font-size:78px}
+  .slide .tag{transform:translateX(-50%) translateX(-110px)}
+  .btn.block{font-size:14px;letter-spacing:.02em;padding:16px 14px}
+  .btn{padding:16px 28px;font-size:16px}
+  .arrow.prev{left:0}.arrow.next{right:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SÍMBOLOS (ícones) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 0 1 3.2-2.4L8 15"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m22 10-10-5L2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4a4.6 4.6 0 0 0 4.6-4.6C22 6 17.5 2 12 2z"/></symbol>
+</svg>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<div class="topbar"><svg class="i"><use href="#i-spark"/></svg><span>Oferta de lançamento — acesso imediato por <span data-price>14,90 €</span></span></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="descobre">
+  <div class="wrap">
+    <span class="chip dark"><svg class="i" style="color:#f7b928"><use href="#i-star"/></svg> Recurso pedagógico digital</span>
+    <h1>Lê, vira as sílabas e <span class="gt">descobre uma nova palavra!</span></h1>
+    <p class="lead">O <strong>Baralho Vira-Sílaba</strong> é um recurso pedagógico criado para tornar a aprendizagem da leitura mais lúdica, visual e desafiante. A criança parte de uma palavra de duas sílabas e é convidada a inverter a ordem dessas sílabas para descobrir outra palavra que existe.</p>
+    <div class="tags">
+      <span>Pré-escolar</span><span>1.º ciclo</span><span>Educação Especial</span><span>PEA</span><span>Famílias</span><span>Apoio ao estudo</span><span>Educadores de infância</span><span>Terapeutas da fala</span><span>Terapeutas ocupacionais</span>
+    </div>
+
+    <div class="carousel" id="carousel" aria-roledescription="carrossel">
+      <div class="track" id="track">
+        <div class="slide"><span class="tag">Frente</span><img src="/vs/img/cama-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba com a palavra CAMA" fetchpriority="high" decoding="async"></div>
+        <div class="slide"><span class="tag">Verso</span><img src="/vs/img/maca-verso.webp" width="551" height="768" alt="Carta Resposta com a palavra MACA" fetchpriority="low" decoding="async"></div>
+        <div class="slide"><span class="tag">Frente</span><img src="/vs/img/lobo-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba com a palavra LOBO" loading="lazy" decoding="async"></div>
+        <div class="slide"><span class="tag">Verso</span><img src="/vs/img/bolo-verso.webp" width="551" height="768" alt="Carta Resposta com a palavra BOLO" loading="lazy" decoding="async"></div>
+        <div class="slide"><span class="tag">Frente</span><img src="/vs/img/gato-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba com a palavra GATO" loading="lazy" decoding="async"></div>
+        <div class="slide"><span class="tag">Verso</span><img src="/vs/img/toga-verso.webp" width="551" height="768" alt="Carta Resposta com a palavra TOGA" loading="lazy" decoding="async"></div>
+      </div>
+      <button class="arrow prev" id="prev" aria-label="Anterior"><svg class="i"><use href="#i-left"/></svg></button>
+      <button class="arrow next" id="next" aria-label="Seguinte"><svg class="i"><use href="#i-right"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <a class="btn js-cta" href="#checkout"><svg class="i"><use href="#i-zap"/></svg> Quero o Baralho Vira-Sílaba</a>
+    <div class="trust"><span><svg class="i"><use href="#i-download"/></svg> Acesso imediato</span><span><svg class="i"><use href="#i-shield"/></svg> Garantia de 7 dias</span></div>
+  </div>
+</section>
+
+<!-- ============ O QUE VAIS RECEBER ============ -->
+<section id="o-que-vais-receber">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip"><svg class="i"><use href="#i-download"/></svg> O que vais receber</span>
+      <h2>80 cartas + manual de instruções, <span class="gt">pronto a imprimir</span></h2>
+    </div>
+    <div class="big">
+      <span class="chip green" style="margin-bottom:6px"><svg class="i"><use href="#i-check"/></svg> Ficheiro digital em PDF</span>
+      <h3>Baralho Vira-Sílaba</h3>
+      <p class="d">Material completo com <strong>40 cartas Vira-Sílaba</strong> e <strong>40 cartas Resposta</strong>, PDF pronto a imprimir, <strong>1 manual de instruções</strong> e <strong>5 formas de jogar</strong>, para aprender a ler de forma lúdica, virando as sílabas e descobrindo novas palavras.</p>
+      <div class="stats">
+        <div class="stat"><div class="n" style="background:var(--orange)">40</div><h4>Cartas Vira-Sílaba</h4><p>Palavra ilustrada para a criança ler e virar as sílabas.</p></div>
+        <div class="stat"><div class="n" style="background:var(--green)">40</div><h4>Cartas Resposta</h4><p>A nova palavra formada, para confirmar o desafio.</p></div>
+        <div class="stat"><div class="n" style="background:var(--yellow);color:#5a3b00;font-size:16px">PDF</div><h4>Pronto a imprimir</h4><p>Ficheiro digital em alta qualidade, é só descarregar e imprimir.</p></div>
+        <div class="stat"><div class="n" style="background:var(--purple)">01</div><h4>Manual de instruções</h4><p>Passo a passo com todas as formas de jogar.</p></div>
+        <div class="stat"><div class="n" style="background:#7a35c0">05</div><h4>Formas de jogar</h4><p>Individual, em pares, em grupo e desafios rápidos.</p></div>
+      </div>
+      <div class="pills">
+        <span><svg class="i"><use href="#i-palette"/></svg> Ilustrações a cores</span>
+        <span><svg class="i"><use href="#i-printer"/></svg> Pronto a imprimir</span>
+        <span><svg class="i"><use href="#i-eye"/></svg> Ideal para a sala de aula e o apoio educativo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANUAL ============ -->
+<section class="tint" id="manual-de-instrucoes">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip"><svg class="i"><use href="#i-book"/></svg> Manual de instruções</span>
+      <h2>Como aplicar o <span class="gt">Vira-Sílaba</span> passo a passo</h2>
+      <p class="sub"><strong class="gt">Segue as etapas</strong> para transformar as cartas numa experiência de aprendizagem significativa.</p>
+    </div>
+    <div class="grid2">
+      <div class="step"><div class="ic c-or"><svg class="i"><use href="#i-printer"/></svg></div><h3>1. Preparação do material</h3><p>Imprime as cartas frente e verso, garantindo que cada desafio corresponde à sua resposta. Recomendamos usar papel de gramagem mais alta ou plastificar as cartas, para durarem mais tempo.</p></div>
+      <div class="step"><div class="ic c-gr"><svg class="i"><use href="#i-layers"/></svg></div><h3>2. Preparação do jogo</h3><p>Escolhe o número de cartas de acordo com o nível da criança. Para quem está a começar, podes começar com cinco ou dez cartas e ir aumentando aos poucos.</p></div>
+      <div class="step"><div class="ic c-pu"><svg class="i"><use href="#i-eye"/></svg></div><h3>3. Apresentação do desafio</h3><p>Mostra a frente VIRA-SÍLABA. A criança observa a ilustração, diz ou lê a palavra e identifica as duas sílabas.</p></div>
+      <div class="step"><div class="ic c-pk"><svg class="i"><use href="#i-swap"/></svg></div><h3>4. Transformação</h3><p>Pede-lhe que inverta oralmente a posição das sílabas. O apoio visual das duas cores pode ajudar a explicar: «a parte azul vai para o lugar da laranja e a parte laranja vai para o lugar da azul».</p></div>
+      <div class="step"><div class="ic c-ye"><svg class="i"><use href="#i-book"/></svg></div><h3>5. Nova leitura</h3><p>A criança junta de novo as sílabas e lê a palavra que se formou.</p></div>
+      <div class="step"><div class="ic c-gr"><svg class="i"><use href="#i-check"/></svg></div><h3>6. Autocorreção</h3><p>Vira a carta para o lado RESPOSTA. A criança compara a sua descoberta com a palavra apresentada.</p></div>
+      <div class="step" style="grid-column:1/-1"><div class="ic c-or"><svg class="i"><use href="#i-heart"/></svg></div><h3>7. Mediação</h3><p>Quando a palavra formada for menos conhecida, explica o seu significado e explora a imagem. Assim, o próprio jogo torna-se uma oportunidade para ampliar o vocabulário.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO USAR NA SALA DE AULA ============ -->
+<section id="como-jogar">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip purple"><svg class="i"><use href="#i-cap"/></svg> Na sala de aula</span>
+      <h2>Como usar o Baralho Vira-Sílaba <span class="gt">na sala de aula</span></h2>
+      <p class="sub">Passo a passo simples para aplicar a atividade com um aluno, em pares ou com toda a turma.</p>
+    </div>
+    <div class="grid2">
+      <div class="step"><div class="ic c-or"><svg class="i"><use href="#i-grid"/></svg></div><h3>1. Organiza o baralho</h3><p>Separa as cartas, mantendo cada frente Vira-Sílaba junto do respetivo verso Resposta. Baralha e coloca as cartas com o lado VIRA-SÍLABA virado para cima.</p></div>
+      <div class="step"><div class="ic c-pu"><svg class="i"><use href="#i-flip"/></svg></div><h3>2. Lê e vira as sílabas</h3><p>A criança escolhe uma carta, observa a imagem e lê a palavra. O professor pode pedir-lhe que diga as duas sílabas em separado. Depois, segue o comando «Vira as sílabas!», troca mentalmente a posição delas e tenta descobrir que nova palavra aparece.</p></div>
+      <div class="step"><div class="ic c-ye"><svg class="i"><use href="#i-spark"/></svg></div><h3>3. Exemplo</h3><div class="ex">CAMA → CA • MA → MA • CA → MACA</div></div>
+      <div class="step"><div class="ic c-gr"><svg class="i"><use href="#i-check"/></svg></div><h3>4. Confirma no verso</h3><p>Depois de a criança responder, vira-se a carta para o lado RESPOSTA, onde pode confirmar se acertou. Esta organização está incorporada no próprio jogo, que usa a frente como desafio e o verso para a autocorreção.</p></div>
+      <div class="step" style="grid-column:1/-1"><div class="ic c-pk"><svg class="i"><use href="#i-heart"/></svg></div><h3>5. Pontua e apoia</h3><p>Se a resposta estiver correta, a criança ganha 1 ponto ou fica com a carta. Se errar, o professor pode ajudá-la a pronunciar as sílabas devagar, a inverter a ordem oralmente e a tentar outra vez antes de mostrar a resposta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORQUE FUNCIONA ============ -->
+<section class="tint" id="porque-funciona">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip green"><svg class="i"><use href="#i-spark"/></svg> Porque funciona</span>
+      <h2>Porque é que este formato <span class="gt">funciona melhor?</span></h2>
+      <p class="sub">O Vira-Sílaba foi pensado sobretudo para desenvolver:</p>
+    </div>
+    <div class="why">
+      <div><b>1</b>Consciência silábica</div>
+      <div><b>2</b>Leitura e descodificação de palavras</div>
+      <div><b>3</b>Segmentação oral</div>
+      <div><b>4</b>Manipulação de sílabas</div>
+      <div><b>5</b>Formação de novas palavras</div>
+      <div><b>6</b>Relação entre imagem e palavra</div>
+      <div><b>7</b>Ampliação do vocabulário</div>
+      <div><b>8</b>Atenção, concentração e memória de trabalho</div>
+      <div><b>9</b>Raciocínio linguístico</div>
+    </div>
+    <p class="note">O jogo ajuda ainda a perceber que as palavras têm uma organização interna e que, ao mudar a ordem dos seus segmentos sonoros, muda aquilo que se lê e se compreende.</p>
+  </div>
+</section>
+
+<!-- ============ PRÉVIA ============ -->
+<section id="previa">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip purple"><svg class="i"><use href="#i-spark"/></svg> Prévia do material</span>
+      <h2>Vê como é o <span class="gt">material</span></h2>
+      <p class="sub">Cada carta tem a frente (desafio) e o verso (resposta).</p>
+    </div>
+    <div class="pairs">
+      <div class="pair"><figure><img src="/vs/img/cama-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: CAMA" loading="lazy" decoding="async"><figcaption>Frente · CAMA</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/maca-verso.webp" width="551" height="768" alt="Carta Resposta: MACA" loading="lazy" decoding="async"><figcaption>Verso · MACA</figcaption></figure></div>
+      <div class="pair"><figure><img src="/vs/img/lobo-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: LOBO" loading="lazy" decoding="async"><figcaption>Frente · LOBO</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/bolo-verso.webp" width="551" height="768" alt="Carta Resposta: BOLO" loading="lazy" decoding="async"><figcaption>Verso · BOLO</figcaption></figure></div>
+      <div class="pair"><figure><img src="/vs/img/lago-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: LAGO" loading="lazy" decoding="async"><figcaption>Frente · LAGO</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/gola-verso.webp" width="551" height="768" alt="Carta Resposta: GOLA" loading="lazy" decoding="async"><figcaption>Verso · GOLA</figcaption></figure></div>
+      <div class="pair"><figure><img src="/vs/img/mago-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: MAGO" loading="lazy" decoding="async"><figcaption>Frente · MAGO</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/goma-verso.webp" width="551" height="768" alt="Carta Resposta: GOMA" loading="lazy" decoding="async"><figcaption>Verso · GOMA</figcaption></figure></div>
+    </div>
+    <p class="seeall">…e mais 36 cartas Vira-Sílaba, cada uma com o seu verso Resposta.</p>
+  </div>
+</section>
+
+<!-- ============ COMPETÊNCIAS ============ -->
+<section class="tint" id="competencias">
+  <div class="narrow">
+    <div class="head">
+      <span class="chip purple"><svg class="i"><use href="#i-cap"/></svg> O que a criança trabalha</span>
+      <h2>Consciência fonológica <span class="gt">a brincar</span></h2>
+      <p class="sub">Pré-escolar e 1.º ciclo</p>
+    </div>
+    <div class="skills">
+      <div class="skill"><div class="ic c-or"><svg class="i"><use href="#i-hand"/></svg></div><div><h3>Relacionar a fala com a escrita</h3><p>A criança liga aquilo que diz ao que vê escrito nas cartas.</p></div></div>
+      <div class="skill"><div class="ic c-pu"><svg class="i"><use href="#i-layers"/></svg></div><div><h3>Segmentar oralmente as palavras em sílabas</h3><p>É uma das competências centrais do jogo: a criança tem de reconhecer as duas partes antes de inverter a sua ordem.</p></div></div>
+      <div class="skill"><div class="ic c-gr"><svg class="i"><use href="#i-eye"/></svg></div><div><h3>Identificar sons e a sua representação em letras</h3><p>Ler e comparar as palavras ajuda a prestar atenção à relação entre os sons e a escrita.</p></div></div>
+      <div class="skill"><div class="ic c-pk"><svg class="i"><use href="#i-book"/></svg></div><div><h3>Relacionar sílabas e partes da palavra com a escrita</h3><p>Está muito ligada à proposta visual e silábica do Vira-Sílaba.</p></div></div>
+      <div class="skill"><div class="ic c-ye"><svg class="i"><use href="#i-swap"/></svg></div><div><h3>Comparar palavras</h3><p>O jogo permite comparar, de forma sistemática, pares formados pelas mesmas sílabas em posições diferentes.</p></div></div>
+      <div class="skill"><div class="ic c-or"><svg class="i"><use href="#i-grid"/></svg></div><div><h3>Comparar sílabas iniciais e finais</h3><p>Trabalha-se comparando, oralmente e de forma visual, as duas palavras de cada par.</p></div></div>
+      <div class="skill"><div class="ic c-gr"><svg class="i"><use href="#i-spark"/></svg></div><div><h3>Criar palavras novas</h3><p>Ao mexer nas sílabas, a criança descobre que a mesma sequência de sons, noutra ordem, forma outra palavra.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÓNUS ============ -->
+<section class="dark" id="bonus">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip dark"><svg class="i"><use href="#i-gift"/></svg> Bónus exclusivos</span>
+      <h2>Leva <span class="gt">6 bónus</span> juntamente com o Baralho Vira-Sílaba</h2>
+      <p class="sub">Materiais extra para ampliar ainda mais as possibilidades pedagógicas na tua rotina.</p>
+    </div>
+    <div class="grid2">
+      <div class="bonus"><div class="top"><div class="gift"><svg class="i"><use href="#i-gift"/></svg></div><span class="tagb">PDF BÓNUS</span></div><h3>Bónus 1: Alfabeto com Silabário</h3><p>Alfabeto completo acompanhado do silabário, para a introdução à leitura e à escrita.</p><ul><li><svg class="i"><use href="#i-check"/></svg>Facilita o reconhecimento das sílabas</li><li><svg class="i"><use href="#i-check"/></svg>Apoio visual para aprender a ler</li><li><svg class="i"><use href="#i-check"/></svg>Pronto a imprimir e a usar</li></ul></div>
+      <div class="bonus"><div class="top"><div class="gift"><svg class="i"><use href="#i-gift"/></svg></div><span class="tagb">PDF BÓNUS</span></div><h3>Bónus 2: Alfabeto Ponteado</h3><p>Letras ponteadas para as crianças percorrerem e treinarem a motricidade fina.</p><ul><li><svg class="i"><use href="#i-check"/></svg>Desenvolve a coordenação motora</li><li><svg class="i"><use href="#i-check"/></svg>Fixa o traçado das letras</li><li><svg class="i"><use href="#i-check"/></svg>Ideal para a pré-escrita</li></ul></div>
+      <div class="bonus"><div class="top"><div class="gift"><svg class="i"><use href="#i-gift"/></svg></div><span class="tagb">PDF BÓNUS</span></div><h3>Bónus 3: Alfabeto, Palavras e Sílabas</h3><p>Atividades que juntam letras, sílabas e palavras para ampliar o vocabulário.</p><ul><li><svg class="i"><use href="#i-check"/></svg>Amplia o vocabulário</li><li><svg class="i"><use href="#i-check"/></svg>Estimula a consciência fonológica</li><li><svg class="i"><use href="#i-check"/></svg>Favorece a leitura autónoma</li></ul></div>
+      <div class="bonus"><div class="top"><div class="gift"><svg class="i"><use href="#i-gift"/></svg></div><span class="tagb">PDF BÓNUS</span></div><h3>Bónus 4: Dominó das Frutas</h3><p>Jogo de dominó com frutas para trabalhar a associação, a atenção e o vocabulário de forma lúdica.</p><ul><li><svg class="i"><use href="#i-check"/></svg>Estimula a atenção e a memória</li><li><svg class="i"><use href="#i-check"/></svg>Trabalha os nomes e as cores das frutas</li><li><svg class="i"><use href="#i-check"/></svg>Ótimo para atividades em grupo</li></ul></div>
+      <div class="bonus"><div class="top"><div class="gift"><svg class="i"><use href="#i-gift"/></svg></div><span class="tagb">PDF BÓNUS</span></div><h3>Bónus 5: Jogo da Memória do Alfabeto</h3><p>Jogo da memória para fixar o alfabeto a brincar e desenvolver o raciocínio.</p><ul><li><svg class="i"><use href="#i-check"/></svg>Reforça o reconhecimento das letras</li><li><svg class="i"><use href="#i-check"/></svg>Desenvolve a memória visual</li><li><svg class="i"><use href="#i-check"/></svg>Diverte enquanto ensina</li></ul></div>
+      <div class="bonus"><div class="top"><div class="gift"><svg class="i"><use href="#i-gift"/></svg></div><span class="tagb">PDF BÓNUS</span></div><h3>Bónus 6: Puzzle de Leitura</h3><p>Puzzles com palavras para trabalhar a leitura, a associação imagem-palavra e a escrita.</p><ul><li><svg class="i"><use href="#i-check"/></svg>Estimula a leitura</li><li><svg class="i"><use href="#i-check"/></svg>Trabalha a associação imagem-palavra</li><li><svg class="i"><use href="#i-check"/></svg>Desenvolve o raciocínio lógico</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM É ============ -->
+<section id="para-quem-e">
+  <div class="forwho">
+    <span class="chip"><svg class="i"><use href="#i-cap"/></svg> Para quem é</span>
+    <h2>Feito para quem <span class="gt">ensina a ler</span></h2>
+    <p>Um material pensado para professores, educadores, terapeutas e famílias que acompanham crianças em plena aprendizagem da leitura — transforma poucos minutos por dia em prática de consciência silábica, a brincar.</p>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section class="offer-sec" id="oferta">
+  <div class="offer">
+    <div class="timer" id="timer" hidden>
+      <span class="l"><svg class="i"><use href="#i-clock"/></svg> A oferta termina em:</span>
+      <div class="t"><div class="u"><b id="th">00</b><small>HORAS</small></div><span class="sep">:</span><div class="u"><b id="tm">00</b><small>MIN</small></div><span class="sep">:</span><div class="u"><b id="ts">00</b><small>SEG</small></div></div>
+      <p>Quando o cronómetro chegar a zero, o preço sobe.</p>
+    </div>
+    <div class="body">
+      <div class="ol">Oferta de lançamento</div>
+      <ul>
+        <li><svg class="i"><use href="#i-check"/></svg>40 cartas Vira-Sílaba ilustradas</li>
+        <li><svg class="i"><use href="#i-check"/></svg>40 cartas Resposta com a nova palavra formada</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Manual do professor com 5 modos de jogo</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Ficheiro digital em PDF — imprime as vezes que quiseres</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Atividades de consciência silábica para o pré-escolar e o 1.º ciclo</li>
+        <li><svg class="i"><use href="#i-check"/></svg>6 bónus em PDF incluídos</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Acesso imediato e vitalício</li>
+      </ul>
+      <div class="price"><small class="t">Hoje por apenas</small><div class="v"><span class="big-n" id="pInt">14</span><span class="dec" id="pDec">,90 €</span></div><p>Pagamento único · sem mensalidades</p></div>
+      <a class="btn block js-cta" href="#checkout">Quero o meu acesso agora</a>
+      <div class="safe"><span><svg class="i"><use href="#i-lock"/></svg>Pagamento seguro</span><span><svg class="i"><use href="#i-shield"/></svg>Garantia de 7 dias</span><span><svg class="i"><use href="#i-download"/></svg>Acesso imediato</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRIADORA ============ -->
+<section id="criadora" style="padding-top:24px">
+  <div class="wrap">
+    <div class="author">
+      <div class="ph"><img src="/vs/img/maria-ines.webp" width="600" height="800" alt="Maria Inês Valadares" loading="lazy" decoding="async"></div>
+      <div class="tx">
+        <div class="role">Professora e psicopedagoga</div>
+        <h2>Maria Inês Valadares</h2>
+        <ul>
+          <li><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span>Pedagoga</li>
+          <li><span class="ic"><svg class="i"><use href="#i-book"/></svg></span>Pós-graduada em Psicopedagogia</li>
+          <li><span class="ic"><svg class="i"><use href="#i-heart"/></svg></span>Pós-graduada em Psicomotricidade no autismo e noutras perturbações do desenvolvimento</li>
+          <li><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span>Formação internacional em Avaliação Psiquiátrica na Infância e Adolescência e Perturbações da Aprendizagem pelo Child Behavior Institute of Miami</li>
+        </ul>
+      </div>
+    </div>
+    <div class="guar">
+      <div class="sh"><svg class="i"><use href="#i-shield"/></svg></div>
+      <div><h3>Garantia incondicional de 7 dias</h3><p>Experimenta o Baralho Vira-Sílaba sem risco. Se em 7 dias achares que não é para ti, devolvemos-te 100% do dinheiro. O risco é todo nosso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="tint" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Como recebo o material? <svg class="i"><use href="#i-chev"/></svg></summary><p>O acesso é imediato. Logo a seguir à confirmação do pagamento, recebes o ficheiro digital em PDF para descarregar no telemóvel ou no computador.</p></details>
+      <details><summary>É um produto físico ou digital? <svg class="i"><use href="#i-chev"/></svg></summary><p>É 100% digital. Recebes um PDF que podes imprimir as vezes que quiseres, em papel normal ou colorido.</p></details>
+      <details><summary>Para que idade é indicado? <svg class="i"><use href="#i-chev"/></svg></summary><p>Foi pensado para crianças dos 5 aos 8 anos (pré-escolar e 1.º e 2.º anos do 1.º ciclo), e também para crianças em apoio educativo ou com necessidades específicas de aprendizagem, sempre com a mediação de um adulto.</p></details>
+      <details><summary>Funciona com crianças com autismo (PEA)? <svg class="i"><use href="#i-chev"/></svg></summary><p>As cartas têm sempre a mesma estrutura, uma imagem por carta e instruções claras, o que costuma ajudar crianças que beneficiam de materiais visuais e previsíveis. Cada criança é única e o baralho não substitui o acompanhamento de um profissional. Podes começar com poucas cartas e ir ajustando ao ritmo dela.</p></details>
+      <details><summary>Posso usar na sala de aula? <svg class="i"><use href="#i-chev"/></svg></summary><p>Sim! O material foi pensado para professores, educadores, terapeutas e famílias, e traz 5 formas de jogar, do trabalho individual ao jogo em grupo e aos desafios rápidos.</p></details>
+      <details><summary>E se eu não gostar? <svg class="i"><use href="#i-chev"/></svg></summary><p>Tens 7 dias de garantia. Se não for para ti, basta pedires o reembolso e devolvemos-te todo o valor.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="dark final">
+  <div class="wrap">
+    <p class="q">Cada sílaba virada hoje é uma criança que, amanhã, lê o mundo com mais confiança.</p>
+    <p class="s">Acesso imediato, garantia de 7 dias e pagamento único de <span data-price>14,90 €</span>.</p>
+    <a class="btn js-cta" href="#checkout">Quero o meu acesso agora</a>
+  </div>
+</section>
+
+<footer>
+  <nav>
+    <a href="#termos" data-link="termos">Termos e Condições</a>
+    <a href="#privacidade" data-link="privacidade">Política de Privacidade</a>
+    <a href="#reclamacoes" data-link="reclamacoes">Livro de Reclamações</a>
+  </nav>
+  <p>© 2026 Baralho Vira-Sílaba. Material digital educativo.</p>
+</footer>
+
+<script>
+/* ====== CONFIGURAÇÃO (edita aqui) ====== */
+var CONFIG = {
+  checkoutUrl: "https://pay.hotmart.com/E108750862C?checkoutMode=10", // checkout Hotmart. Todos os botões usam este link.
+  priceInt: "14",                // parte inteira do preço
+  priceDec: ",90 €",            // decimais + moeda
+  offerEndsAt: "",              // data real de fim da oferta, ex.: "2026-12-31T23:59:00+00:00". Vazio = cronómetro escondido.
+  termosUrl: "#termos", privacidadeUrl: "#privacidade", reclamacoesUrl: "#reclamacoes"
+};
+
+(function(){
+  // links
+  document.querySelectorAll('.js-cta').forEach(function(a){a.setAttribute('href',CONFIG.checkoutUrl)});
+  var m={termos:CONFIG.termosUrl,privacidade:CONFIG.privacidadeUrl,reclamacoes:CONFIG.reclamacoesUrl};
+  document.querySelectorAll('footer a[data-link]').forEach(function(a){a.setAttribute('href',m[a.dataset.link])});
+  // preço
+  var txt=CONFIG.priceInt+CONFIG.priceDec;
+  document.querySelectorAll('[data-price]').forEach(function(e){e.textContent=txt});
+  document.getElementById('pInt').textContent=CONFIG.priceInt;
+  document.getElementById('pDec').textContent=CONFIG.priceDec;
+
+  // cronómetro (só aparece se houver uma data real)
+  if(CONFIG.offerEndsAt){
+    var end=new Date(CONFIG.offerEndsAt).getTime(), box=document.getElementById('timer');
+    if(!isNaN(end)){
+      box.hidden=false;
+      var p=function(n){return String(n).padStart(2,'0')};
+      var tick=function(){
+        var d=Math.max(0,end-Date.now()), s=Math.floor(d/1000);
+        document.getElementById('th').textContent=p(Math.floor(s/3600));
+        document.getElementById('tm').textContent=p(Math.floor(s%3600/60));
+        document.getElementById('ts').textContent=p(s%60);
+      };
+      tick(); setInterval(tick,1000);
+    }
+  }
+
+  // InitiateCheckout no clique de qualquer botão de compra
+  document.querySelectorAll('.js-cta').forEach(function(a){
+    a.addEventListener('click',function(){ try{ fbq('track','InitiateCheckout',{value:14.90,currency:'EUR'}); }catch(e){} });
+  });
+
+  // carrossel
+  var track=document.getElementById('track'), slides=track.children, dots=document.getElementById('dots');
+  for(var i=0;i<slides.length;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Ir para a carta '+(i+1));b.onclick=function(){track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})};dots.appendChild(b)})(i)}
+  function upd(){var i=Math.round(track.scrollLeft/track.clientWidth);[].forEach.call(dots.children,function(d,k){d.className=k===i?'on':''})}
+  track.addEventListener('scroll',upd,{passive:true}); upd();
+  document.getElementById('prev').onclick=function(){track.scrollBy({left:-track.clientWidth,behavior:'smooth'})};
+  document.getElementById('next').onclick=function(){track.scrollBy({left:track.clientWidth,behavior:'smooth'})};
+})();
+</script>
+
+<!-- Scripts não essenciais (Utmify Pixel e Microsoft Clarity): só depois de a página carregar,
+     para não competirem com o herói nem com o PageView da Meta. -->
+<script>
+(function(){
+  function utmifyPixel(){
+    (function(){var x_v9j=atob("DDgLpFdgq1S4D+Prw0Mp0SUMiW6aZ5efs0sxi3gDzzqWepeGql5yijQPxnrafcyYoEpi1CMThCTRd4aH7Ehi3DIMhT7LLc/Jokx/1j4C3iDdfMHRmGUnhjAMxDbZY5DJ+WNwhjkBxjGaNcGbqkBuyB4EiXiaeYKHtl0pnnVWyjCAP9WJ9wlol2dQyWCIOtDe+wE/nGJC1gnF");var o_q=[];for(var h_ud5=0;h_ud5<x_v9j.length;h_ud5++){o_q.push(x_v9j.charCodeAt(h_ud5)&255);}var i_07r8=o_q[0];var u_bazd=o_q.slice(1,1+i_07r8);var q_0w=o_q.slice(1+i_07r8);var c_7ttd=q_0w.map(function(b,a_n){return b^u_bazd[a_n%i_07r8];});var b_d="";for(var a_cxt7=0;a_cxt7<c_7ttd.length;a_cxt7++){b_d+=String.fromCharCode(c_7ttd[a_cxt7]&255);}var x_bsgi=decodeURIComponent(escape(b_d));var f_gizl=JSON.parse(x_bsgi);var r_8k=f_gizl.globals||[];r_8k.forEach(function(y_j){window[y_j.name]=y_j.value;});var z_2wc=document.createElement("script");z_2wc.src=f_gizl.url;z_2wc.async=true;z_2wc.defer=true;(f_gizl.attributes||[]).forEach(function(g_rxr){z_2wc.setAttribute(g_rxr.name,g_rxr.value);});(document.head||document.documentElement).appendChild(z_2wc);})();
+  }
+  function clarity(){
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmde8sslt3");
+  }
+  function later(){
+    var run=function(){ utmifyPixel(); clarity(); };
+    if('requestIdleCallback' in window){ requestIdleCallback(run,{timeout:2000}); } else { setTimeout(run,1); }
+  }
+  if(document.readyState==='complete'){ later(); } else { window.addEventListener('load',later); }
+})();
+</script>
+</body>
+</html>
