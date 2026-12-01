@@ -48,7 +48,7 @@ fbq('track','PageView');
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Nunito,"Nunito Fallback",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3,.fredoka{font-family:Fredoka,"Fredoka Fallback",system-ui,sans-serif}
 [data-price]{white-space:nowrap}
 .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -244,6 +244,61 @@ footer a{color:var(--muted);text-decoration:underline}
   .btn{padding:16px 28px;font-size:16px}
   .arrow.prev{left:0}.arrow.next{right:0}
 }
+
+/* ===== ajustes v2: secções mais compactas ===== */
+section{padding:40px 16px}
+.head{margin-bottom:24px}
+.offer-sec{padding:40px 16px}
+.final{padding:56px 16px}
+.hero{padding:40px 16px 48px}
+.hero h1{margin:6px 0 16px}
+.tags{margin:18px auto 22px}
+.carousel{max-width:330px;margin:0 auto 26px}
+.slide img{max-width:250px}
+.slide .tag{transform:translateX(-50%) translateX(-96px)}
+.big{padding:28px}
+.stats{gap:12px;margin:20px 0 18px}
+.stat{padding:14px 12px;border-radius:18px}
+.stat .n{width:44px;height:44px;font-size:18px;margin-bottom:6px}
+.grid2{gap:14px}
+.step{padding:18px 20px;gap:8px;border-radius:20px}
+.step .ic{width:36px;height:36px;border-radius:12px;font-size:17px}
+.step h3{font-size:17px}
+.pairs{gap:22px}
+.pair{max-width:520px;gap:12px}
+.pair img{max-width:200px}
+.pair figcaption{margin-top:8px}
+.why{gap:12px}.why div{padding:14px 18px}
+.note{margin-top:14px;padding:16px 20px}
+.skills{gap:10px}.skill{padding:16px 18px}
+.bonus{padding:20px 22px;gap:8px;border-radius:22px}
+.bonus .gift{width:40px;height:40px;border-radius:13px;font-size:19px}
+.bonus h3{font-size:17px}
+.bonus ul{gap:5px}
+.guar{margin-top:20px}
+.seeall{margin-top:22px}
+@media(max-width:767px){
+  section{padding:30px 16px}
+  .offer-sec{padding:30px 16px}
+  .final{padding:42px 16px}
+  h2{font-size:25px}
+  .head{margin-bottom:18px}
+  .chip{margin-bottom:10px}
+  .hero{padding:24px 16px 32px}
+  .hero h1{font-size:33px;margin:4px 0 12px}
+  .hero p.lead{font-size:15px;line-height:1.5}
+  .tags{gap:6px;margin:14px auto 16px}
+  .tags span{font-size:11px;padding:3px 10px}
+  .carousel{max-width:290px;margin-bottom:22px}
+  .slide img{max-width:220px}
+  .slide .tag{transform:translateX(-50%) translateX(-84px)}
+  .big{padding:20px 16px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .stat{padding:12px 14px}
+  .step{padding:16px 16px}
+  .pair img{max-width:150px}
+  .bonus{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -407,10 +462,8 @@ footer a{color:var(--muted);text-decoration:underline}
     <div class="pairs">
       <div class="pair"><figure><img src="/vs/img/cama-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: CAMA" loading="lazy" decoding="async"><figcaption>Frente · CAMA</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/maca-verso.webp" width="551" height="768" alt="Carta Resposta: MACA" loading="lazy" decoding="async"><figcaption>Verso · MACA</figcaption></figure></div>
       <div class="pair"><figure><img src="/vs/img/lobo-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: LOBO" loading="lazy" decoding="async"><figcaption>Frente · LOBO</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/bolo-verso.webp" width="551" height="768" alt="Carta Resposta: BOLO" loading="lazy" decoding="async"><figcaption>Verso · BOLO</figcaption></figure></div>
-      <div class="pair"><figure><img src="/vs/img/lago-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: LAGO" loading="lazy" decoding="async"><figcaption>Frente · LAGO</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/gola-verso.webp" width="551" height="768" alt="Carta Resposta: GOLA" loading="lazy" decoding="async"><figcaption>Verso · GOLA</figcaption></figure></div>
-      <div class="pair"><figure><img src="/vs/img/mago-frente.webp" width="551" height="768" alt="Carta Vira-Sílaba: MAGO" loading="lazy" decoding="async"><figcaption>Frente · MAGO</figcaption></figure><div class="arrow-mid"><svg class="i"><use href="#i-flip"/></svg></div><figure><img src="/vs/img/goma-verso.webp" width="551" height="768" alt="Carta Resposta: GOMA" loading="lazy" decoding="async"><figcaption>Verso · GOMA</figcaption></figure></div>
     </div>
-    <p class="seeall">…e mais 36 cartas Vira-Sílaba, cada uma com o seu verso Resposta.</p>
+    <p class="seeall">…e mais 38 cartas Vira-Sílaba, cada uma com o seu verso Resposta.</p>
   </div>
 </section>
 
@@ -492,7 +545,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <section id="criadora" style="padding-top:24px">
   <div class="wrap">
     <div class="author">
-      <div class="ph"><img src="/vs/img/maria-ines.webp" width="600" height="800" alt="Maria Inês Valadares" loading="lazy" decoding="async"></div>
+      <div class="ph"><img src="/vs/img/maria-ines-2.webp" width="600" height="800" alt="Maria Inês Valadares" loading="lazy" decoding="async"></div>
       <div class="tx">
         <div class="role">Professora e psicopedagoga</div>
         <h2>Maria Inês Valadares</h2>
